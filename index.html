@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onze:Onze Cafe | Specialty Coffee & Brunch Belém</title>
+    
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory: #FBF7F0;
+            --espresso: #2C1A0E;
+            --amber: #D4922A;
+            --rose: #E8C4B0;
+            --sage: #8FAE8B;
+            --white: #FFFFFF;
+            --muted-brown: #8C7B6C;
+            --font-heading: 'Lora', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* --- Global & Performance --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--ivory); 
+            color: var(--espresso);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Language Toggle Logic --- */
+        [lang="en"] .lang-pt { display: none; }
+        [lang="pt"] .lang-en { display: none; }
+        
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            margin-right: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .lang-btn {
+            cursor: pointer;
+            opacity: 0.4;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .lang-btn.active { opacity: 1; color: var(--amber); }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+        .linen-texture {
+            position: absolute; inset: 0; pointer-events: none; opacity: 0.25; z-index: 1;
+            background-image: url('https://www.transparenttextures.com/patterns/linen-design.png');
+        }
+        
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 24px 0; transition: var(--transition);
+        }
+        nav.scrolled {
+            background-color: var(--ivory);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(44, 26, 14, 0.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: var(--font-heading); color: var(--amber); font-size: 1.6rem; text-decoration: none; font-weight: 700; display: flex; align-items: center; }
+        .nav-logo span { font-size: 0.75rem; font-style: italic; color: var(--muted-brown); margin-left: 10px; font-weight: 400; font-family: var(--font-heading); }
+        .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--espresso); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--amber); }
+        .nav-cta { 
+            background: var(--amber); color: #FFF; padding: 12px 28px; 
+            border-radius: 999px; text-decoration: none; font-family: var(--font-heading); font-size: 0.85rem; font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .nav-cta:hover { transform: scale(1.05); }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100dvh; display: flex; align-items: center; justify-content: center; text-align: center;
+            position: relative; overflow: hidden; padding: 80px 0 40px;
+        }
+        .hero-logo-img {
+            width: 180px; 
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .ambient-glow {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 70vw; height: 70vh; background: radial-gradient(circle, rgba(212, 146, 42, 0.07) 0%, transparent 70%);
+            z-index: 0;
+        }
+        .hero-label { display: block; font-family: var(--font-heading); font-style: italic; letter-spacing: 0.12em; margin-bottom: 1rem; font-size: 0.75rem; color: var(--muted-brown); }
+        .hero-title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em; }
+        .hero-subtitle { max-width: 480px; margin: 0 auto 2rem; font-size: 1rem; color: var(--espresso); opacity: 0.9; }
+        
+        .fortune-note-hero { 
+            background: #FFF; padding: 16px 20px; border: 1px solid rgba(212, 146, 42, 0.2); 
+            box-shadow: 0 15px 40px rgba(44, 26, 14, 0.05); width: 240px; margin: 2rem auto 0;
+            transform: rotate(-1deg); transition: var(--transition); cursor: default;
+        }
+        .fortune-note-hero:hover { transform: rotate(0deg) translateY(-5px); }
+        .fortune-note-hero p { font-family: var(--font-heading); font-style: italic; font-size: 0.85rem; }
+
+        /* --- Story Section --- */
+        .our-story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 80px 0;
+        }
+        .story-content h2 { margin-bottom: 24px; }
+        .story-text p { margin-bottom: 20px; color: var(--espresso); font-size: 1.05rem; }
+        .story-highlight { color: var(--amber); font-family: var(--font-heading); font-weight: 600; font-style: italic; }
+        
+        .story-image-box {
+            width: 100%;
+            height: 500px;
+            background: var(--ivory);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 146, 42, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .story-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- Location Section (Neighborhood) --- */
+        .story-section { padding: 120px 0; background: var(--ivory); }
+        
+        .neighborhood-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .location-banner { 
+            background: var(--espresso); color: #FFF; padding: 80px 40px; border-radius: 24px; 
+            text-align: center; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .video-container {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            background: var(--espresso);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .eyebrow { color: var(--amber); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 1.5rem; }
+        .landmark-row { display: flex; justify-content: center; gap: 2rem; margin-top: 40px; flex-wrap: wrap; opacity: 0.8; font-size: 0.85rem; }
+
+        /* --- Menu Section --- */
+        #menu { padding: 120px 0; }
+        .menu-tabs { display: flex; justify-content: center; gap: 10px; margin: 50px 0; flex-wrap: wrap; }
+        .tab-btn { 
+            padding: 12px 28px; border-radius: 99px; border: 1px solid rgba(44, 26, 14, 0.15); 
+            background: transparent; cursor: pointer; font-family: var(--font-body); font-weight: 500; transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .menu-card { 
+            background: #FFF; padding: 30px; border-radius: 16px; border-top: 3px solid transparent;
+            box-shadow: 0 4px 20px rgba(44, 26, 14, 0.03); transition: var(--transition);
+            display: flex; flex-direction: column;
+        }
+        .menu-card:hover { transform: translateY(-5px); border-top-color: var(--amber); }
+        .menu-card.signature { border-left: 6px solid var(--amber); background: linear-gradient(to right, #FFFBF5, #FFF); }
+        .item-price { float: right; color: var(--amber); font-weight: 600; font-size: 1.1rem; }
+        .item-desc { font-size: 0.85rem; color: var(--muted-brown); margin-top: 8px; line-height: 1.4; }
+        .extra-section { margin-top: 40px; padding: 30px; background: #fdfaf5; border-radius: 16px; border: 1px dashed var(--amber); }
+        .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; }
+
+        /* --- Delivery Section Styles --- */
+        #delivery { padding: 80px 0; background-color: var(--white); }
+        .delivery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .delivery-card {
+            padding: 40px; border-radius: 20px; text-align: center; text-decoration: none;
+            transition: var(--transition); border: 1px solid rgba(44, 26, 14, 0.05);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .delivery-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(44, 26, 14, 0.08); }
+        .delivery-card img { width: 120px; height: auto; margin-bottom: 20px; transition: 0.3s; object-fit: contain; }
+        .delivery-card span { font-family: var(--font-heading); color: var(--espresso); font-weight: 600; }
+        
+        .uber-card:hover { border-color: #06C167; }
+        .glovo-card:hover { border-color: #FFC244; }
+        .bolt-card:hover { border-color: #34D186; }
+
+        /* --- Visit Section --- */
+        #visit { padding: 120px 0; }
+        .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        
+        .card-visit { 
+            background: #FFF; 
+            border-top: 3px solid var(--amber); 
+            padding: 50px; 
+            border-radius: 16px; 
+            box-shadow: 0 15px 50px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            height: 100%;
+        }
+        .visit-info-group { margin-bottom: 20px; }
+        .visit-info-group p { margin-bottom: 15px; }
+        .visit-info-group a { color: var(--espresso); text-decoration: none; transition: 0.3s; }
+        .visit-info-group a:hover { color: var(--amber); }
+        
+        .card-image-visit { 
+            border-radius: 16px; 
+            overflow: hidden; 
+            height: 100%;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.04);
+        }
+        .card-image-visit img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- Footer --- */
+        footer { background: var(--espresso); color: #FFF; padding: 100px 0 40px; position: relative; }
+        .fortune-footer-card {
+            background: #FFF; color: var(--espresso); padding: 25px; transform: rotate(1deg);
+            display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 40px;
+        }
+        .pulse-1111 { color: var(--amber); animation: clockPulse 4s infinite; display: inline-block; font-weight: 700; }
+        @keyframes clockPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 2.8rem; }
+            .visit-grid, .our-story-grid, .neighborhood-grid { grid-template-columns: 1fr; gap: 24px; }
+            .container { padding: 0 20px; }
+            .card-image-visit, .story-image-box { height: 350px; }
+            .hero-logo-img { width: 140px; }
+        }
+    </style>
+</head>
+<body class="pt-mode"> <!-- Define o estado inicial -->
+
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">11:11 <span>Onze:Onze</span></a>
+            <ul class="nav-links">
+                <!-- Seletor de Idioma -->
+                <li class="lang-switch">
+                    <span class="lang-btn active" id="btn-pt" onclick="setLanguage('pt')">PT</span>
+                    <span style="opacity: 0.3">|</span>
+                    <span class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</span>
+                </li>
+                <li><a href="#menu"><span class="lang-pt">Menu</span><span class="lang-en">The Menu</span></a></li>
+                <li><a href="#story-details"><span class="lang-pt">A Nossa História</span><span class="lang-en">Our Story</span></a></li>
+                <li><a href="#delivery"><span class="lang-pt">Encomendar</span><span class="lang-en">Order Online</span></a></li>
+                <li><a href="#visit"><span class="lang-pt">Onde Estamos</span><span class="lang-en">Find Us</span></a></li>
+                <li><a href="#delivery" class="nav-cta"><span class="lang-pt">Peça Agora</span><span class="lang-en">Order Now</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <header id="hero">
+        <div class="linen-texture"></div>
+        <div class="ambient-glow"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <img src="logoonzeonze.jpeg" alt="Onze:Onze Cafe Logo" class="hero-logo-img">
+            <span class="hero-label">SPECIALTY COFFEE · UKRAINIAN SOUL · BELÉM</span>
+            <h1 class="hero-title">
+                <span class="lang-pt">Peça um desejo.<br>Depois, peça um café.</span>
+                <span class="lang-en">Make a wish.<br>Then order a coffee.</span>
+            </h1>
+            <p class="hero-subtitle">
+                <span class="lang-pt">A poucos passos dos Jerónimos, descubra um santuário de café de especialidade, brunch fresco e mensagens de fortuna feitas para si.</span>
+                <span class="lang-en">Steps from the Jerónimos, discover a sanctuary of specialty coffee, fresh brunch, and fortune notes meant for you.</span>
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="#menu" class="btn btn-primary" style="background: var(--amber); color: #FFF; padding: 14px 30px; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
+                    <span class="lang-pt">Explorar Menu</span><span class="lang-en">Explore Menu</span>
+                </a>
+                <a href="#delivery" class="btn" style="border: 1px solid var(--espresso); padding: 14px 30px; border-radius: 99px; text-decoration: none; color: var(--espresso); font-size: 0.9rem;">
+                    <span class="lang-pt">Encomendar</span><span class="lang-en">Order Delivery</span>
+                </a>
+            </div>
+            
+            <div class="fortune-note-hero">
+                <p>
+                    <span class="lang-pt">"Hoje é um bom dia para começar. ✦ 11:11"</span>
+                    <span class="lang-en">"Today is a good day to begin. ✦ 11:11"</span>
+                </p>
+                <span style="display: block; font-size: 0.65rem; color: var(--amber); margin-top: 8px; font-weight: 700; letter-spacing: 0.1em;">FROM ONZE:ONZE</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 2: OUR STORY -->
+    <section id="story-details" style="background: var(--white); padding: 60px 0;">
+        <div class="container">
+            <div class="our-story-grid">
+                <div class="story-content">
+                    <span class="eyebrow"><span class="lang-pt">A Alma do 11:11</span><span class="lang-en">The Soul of 11:11</span></span>
+                    <h2 class="hero-title" style="font-size: 2.2rem; text-align: left;"><span class="lang-pt">De Kiev para Belém.</span><span class="lang-en">From Kyiv to Belém.</span></h2>
+                    <div class="story-text">
+                        <p class="lang-pt">O Onze:Onze (11:11) nasceu de uma crença simples: que as melhores coisas da vida acontecem quando paramos um momento para pedir um desejo. Fundado por <strong>Iryna Zachepylo</strong> e <strong>Yliana Kharabara</strong>, uma família com raízes ucranianas profundas, trouxemos a nossa paixão pelo <span class="story-highlight">café de especialidade</span> e hospitalidade para as ruas históricas de Lisboa.</p>
+                        <p class="lang-en">Onze:Onze (11:11) was born from a simple belief: that the best things in life happen when we take a moment to stop and make a wish. Founded by <strong>Iryna Zachepylo</strong> and <strong>Yliana Kharabara</strong>, a family with deep Ukrainian roots, we brought our passion for <span class="story-highlight">specialty coffee</span> and hospitality to the historic streets of Lisbon.</p>
+                        
+                        <p class="lang-pt">Não servimos apenas brunch; servimos um sentimento de casa. Seja através das nossas tradicionais <span class="story-highlight">Syrnyky</span> ou dos nossos grãos de café selecionados, cada detalhe é uma ponte entre culturas.</p>
+                        <p class="lang-en">We don't just serve brunch; we serve a feeling of home. Whether it's through our traditional <span class="story-highlight">Syrnyky</span> or our meticulously sourced coffee beans, every detail is a bridge between cultures.</p>
+                    </div>
+                </div>
+                <div class="story-image-box">
+                    <img src="donas11.webp" alt="Owners Iryna Zachepylo and Yliana Kharabara">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: NEIGHBORHOOD -->
+    <section id="story" class="story-section">
+        <div class="container">
+            <div class="neighborhood-grid">
+                <div class="location-banner">
+                    <div class="linen-texture" style="opacity: 0.05"></div>
+                    <span class="eyebrow"><span class="lang-pt">O Bairro</span><span class="lang-en">The Neighborhood</span></span>
+                    <h2 class="hero-title" style="color: #FFF; font-size: clamp(1.8rem, 4vw, 2.5rem);"><span class="lang-pt">A 100m de uma Maravilha.</span><span class="lang-en">100m from a World Wonder.</span></h2>
+                    <p style="max-width: 500px; margin: 0 auto; opacity: 0.8; color: var(--rose);">
+                        <span class="lang-pt">Localizados na Rua dos Jerónimos, somos a pausa tranquila na sua descoberta de Belém.</span>
+                        <span class="lang-en">Located on Rua dos Jerónimos, we are the peaceful pause in your Belém discovery.</span>
+                    </p>
+                    <div class="landmark-row">
+                        <span>🏛️ Mosteiro dos Jerónimos (2 min)</span>
+                        <span>⛵ Padrão dos Descobrimentos (8 min)</span>
+                    </div>
+                </div>
+                
+                <div class="video-container">
+                    <video autoplay muted loop playsinline>
+                        <source src="videojeronimos.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MENU -->
+    <section id="menu" style="background: #FFF;">
+        <div class="container">
+            <div style="text-align: center;">
+                <span class="eyebrow"><span class="lang-pt">Prove a magia</span><span class="lang-en">Taste the magic</span></span>
+                <h2 class="hero-title"><span class="lang-pt">No Menu</span><span class="lang-en">On the Menu</span></h2>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'brunch-tab')"><span class="lang-pt">Pequeno-Almoço e Pratos</span><span class="lang-en">Breakfast & Plates</span></button>
+                <button class="tab-btn" onclick="openTab(event, 'waffles-salads-tab')"><span class="lang-pt">Waffles e Saladas</span><span class="lang-en">Waffles, Salads & More</span></button>
+                <button class="tab-btn" onclick="openTab(event, 'drinks-tab')"><span class="lang-pt">Café de Especialidade</span><span class="lang-en">Specialty Coffee</span></button>
+                <button class="tab-btn" onclick="openTab(event, 'beverages-tab')"><span class="lang-pt">Bebidas e Limonadas</span><span class="lang-en">Drinks & Lemonades</span></button>
+            </div>
+
+            <div id="brunch-tab" class="tab-content active">
+                <div class="menu-grid">
+                    <div class="menu-card signature">
+                        <span class="item-price">14 €</span>
+                        <h3><span class="lang-pt">Big 11:11 com Salmão ou Frango Sous Vide</span><span class="lang-en">Big 11:11 with Salmon or Sous Vide Chicken</span></h3>
+                        <p class="item-desc"><span class="lang-pt">Com fatia de pão, ovo cozido, abacate, manteiga cremosa, compota natural, queijo e ervas.</span><span class="lang-en">With slice of bread, soft-boiled egg, avocado, creamy butter, natural jam, cheese & greens.</span></p>
+                    </div>
+                    <div class="menu-card signature">
+                        <span class="item-price">11 €</span>
+                        <h3>Alba by 11:11</h3>
+                        <p class="item-desc"><span class="lang-pt">Uma manhã leve no prato: ovo escalfado, frango sous-vide, rillettes de salmão delicadas, mousse de abacate cremosa, tomates e verdes.</span><span class="lang-en">A light morning on a plate: poached egg, sous-vide chicken, delicate salmon rillettes, creamy avocado mousse, tomatoes, greens.</span></p>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">11 €</span>
+                        <h3><span class="lang-pt">Omelete Francesa com Queijo e Cogumelos</span><span class="lang-en">French Omelette with Cheese & Mushrooms</span></h3>
+                        <p class="item-desc">Extra: avo +3€ / salmon +4€ / sous vide chicken +4€.</p>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">14 €</span>
+                        <h3><span class="lang-pt">Toast de Abacate com Salmão e Ovos Escalfados</span><span class="lang-en">Avocado Toast with Salmon & Poached Eggs</span></h3>
+                        <p class="item-desc"><span class="lang-pt">Cebola roxa marinada e tomates.</span><span class="lang-en">Marinated red onion & tomatoes.</span></p>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">12 €</span>
+                        <h3><span class="lang-pt">Brioche com Cream Cheese e Ovos Mexidos</span><span class="lang-en">Brioche with Cream Cheese & Scrambled Eggs</span></h3>
+                    </div>
+                    <div class="menu-card signature">
+                        <span class="item-price">13 €</span>
+                        <h3>Syrnyky</h3>
+                        <p class="item-desc"><span class="lang-pt">Bolas de requijão com creme de mascarpone de coco e frutas sazonais.</span><span class="lang-en">Cottage cheese balls with coconut mascarpone cream & seasonal fruits.</span></p>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">8 €</span>
+                        <h3><span class="lang-pt">Granola com Iogurte e Frutas Sazonais</span><span class="lang-en">Granola with Yogurt & Seasonal Fruits</span></h3>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">4 €</span>
+                        <h3><span class="lang-pt">Sopa de Abóbora</span><span class="lang-en">Pumpkin Soup</span></h3>
+                        <p class="item-desc"><span class="lang-pt">Cremosa e levemente picante. Extra: camarão / 5€ bacon / 3€</span><span class="lang-en">Creamy, warming & lightly spiced. Extra: shrimp / 5€ bacon / 3€</span></p>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">18 €</span>
+                        <h3><span class="lang-pt">Salmão Confit</span><span class="lang-en">Confit Salmon</span></h3>
+                        <p class="item-desc"><span class="lang-pt">Com puré de batata fumado e baby carrots.</span><span class="lang-en">With smoked mashed potatoes and baby carrots.</span></p>
+                    </div>
+                    <div class="menu-card">
+                        <span class="item-price">16 €</span>
+                        <h3><span class="lang-pt">Quinoa Bowl com Camarão</span><span class="lang-en">Quinoa Bowl with Shrimp</span></h3>
+                        <p class="item-desc"><span class="lang-pt">Pepino, tomate confit e húmus de abacate.</span><span class="lang-en">Cucumber, tomato confit, and avocado hummus.</span></p>
+                    </div>
+                </div>
+
+                <div class="extra-section">
+                    <h3 style="font-family: var(--font-heading);">Extra</h3>
+                    <div class="extra-grid">
+                        <span><span class="lang-pt">Abacate</span><span class="lang-en">Avocado</span> / 3 €</span>
+                        <span><span class="lang-pt">Salmão</span><span class="lang-en">Salmon</span> / 4 €</span>
+                        <span>Bacon / 3 €</span>
+                        <span><span class="lang-pt">Frango</span><span class="lang-en">Chicken</span> / 4 €</span>
+                        <span>Ovo / 1.5 €</span>
+                        <span>Pão / 0.5 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="waffles-salads-tab" class="tab-content">
+                <div class="menu-grid">
+                    <div class="menu-card"><span class="item-price">12 €</span><h3><span class="lang-pt">Waffle com Rillette de Salmão</span><span class="lang-en">Waffle with Salmon Rillette</span></h3></div>
+                    <div class="menu-card"><span class="item-price">13 €</span><h3><span class="lang-pt">Waffle com Frango, Bacon e Húmus</span><span class="lang-en">Waffle with Chicken, Bacon & Hummus</span></h3></div>
+                    <div class="menu-card"><span class="item-price">10 €</span><h3><span class="lang-pt">Waffle com Creme de Pistácio</span><span class="lang-en">Waffle with Pistachio Cream</span></h3></div>
+                    <div class="menu-card"><span class="item-price">7 €</span><h3><span class="lang-pt">Waffle com Frutas Sazonais</span><span class="lang-en">Waffle with Seasonal Fruits</span></h3></div>
+                    <div class="menu-card"><span class="item-price">5 €</span><h3><span class="lang-pt">Batata Doce Frita com Molho de Trufa</span><span class="lang-en">Sweet Potato Fries with Truffle Sauce</span></h3></div>
+                    <div class="menu-card"><span class="item-price">11 €</span><h3><span class="lang-pt">Salada Verde com Abacate</span><span class="lang-en">Green Salad with Avocado</span></h3><p class="item-desc"><span class="lang-pt">Espargos, nozes, cebola marinada e molho goddess.</span><span class="lang-en">Asparagus, nuts, marinated onion & goddess sauce.</span></p></div>
+                    <div class="menu-card"><span class="item-price">11 €</span><h3><span class="lang-pt">Croissant com Cream Cheese e Mortadela</span><span class="lang-en">Croissant with Cream Cheese & Mortadella</span></h3></div>
+                    <div class="menu-card"><span class="item-price">12 €</span><h3><span class="lang-pt">Croissant com Salmão</span><span class="lang-en">Croissant with Salmon</span></h3></div>
+                </div>
+            </div>
+
+            <div id="drinks-tab" class="tab-content">
+                <div class="menu-grid">
+                    <div class="menu-card"><span class="item-price">1 €</span><h3>Espresso</h3></div>
+                    <div class="menu-card"><span class="item-price">2 €</span><h3>Doppio</h3></div>
+                    <div class="menu-card"><span class="item-price">2.5 €</span><h3>Americano</h3></div>
+                    <div class="menu-card"><span class="item-price">3 €</span><h3>Batch Brew</h3></div>
+                    <div class="menu-card"><span class="item-price">4 €</span><h3>Cold Brew</h3></div>
+                    <div class="menu-card signature"><span class="item-price">4.3 €</span><h3>Espresso Tonic</h3></div>
+                    <div class="menu-card"><span class="item-price">3.8 €</span><h3>Cappuccino</h3></div>
+                    <div class="menu-card"><span class="item-price">4.5 €</span><h3>Latte</h3><p class="item-desc">Hot or iced.</p></div>
+                    <div class="menu-card"><span class="item-price">4 €</span><h3>Flat White</h3></div>
+                    <div class="menu-card signature"><span class="item-price">5 €</span><h3>Capuorange</h3><p class="item-desc">Hot or iced.</p></div>
+                    <div class="menu-card"><span class="item-price">5 €</span><h3><span class="lang-pt">Cacau com Marshmallow</span><span class="lang-en">Cocoa with Marshmallow</span></h3></div>
+                    <div class="menu-card"><span class="item-price">5 €</span><h3>Matcha Latte</h3></div>
+                </div>
+            </div>
+
+            <div id="beverages-tab" class="tab-content">
+                <div class="menu-grid">
+                    <div class="menu-card"><span class="item-price">4 €</span><h3>Beer Musa</h3></div>
+                    <div class="menu-card"><span class="item-price">4 €</span><h3>Wine White</h3></div>
+                    <div class="menu-card"><span class="item-price">8 €</span><h3>Aperol Spritz</h3></div>
+                    <div class="menu-card signature"><span class="item-price">6 €</span><h3>Berries & Buchu</h3></div>
+                    <div class="menu-card signature"><span class="item-price">6 €</span><h3>Grapefruit & Mint</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: DELIVERY -->
+    <section id="delivery">
+        <div class="container">
+            <div style="text-align: center;">
+                <span class="eyebrow"><span class="lang-pt">Onze:Onze em Casa</span><span class="lang-en">Onze:Onze at Home</span></span>
+                <h2 class="hero-title"><span class="lang-pt">Pedir Online</span><span class="lang-en">Order Delivery</span></h2>
+            </div>
+            
+            <div class="delivery-grid">
+                <a href="https://www.ubereats.com" target="_blank" class="delivery-card uber-card">
+                    <img src="ubereatslogo.png" alt="Uber Eats">
+                    <span>Uber Eats</span>
+                </a>
+                <a href="https://glovoapp.com" target="_blank" class="delivery-card glovo-card">
+                    <img src="logoglovo.png" alt="Glovo">
+                    <span>Glovo</span>
+                </a>
+                <a href="https://food.bolt.eu" target="_blank" class="delivery-card bolt-card">
+                    <img src="boltfoodlogo.png" alt="Bolt Food">
+                    <span>Bolt Food</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: VISIT -->
+    <section id="visit">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 class="hero-title"><span class="lang-pt">Venha visitar-nos.</span><span class="lang-en">Come find us.</span></h2>
+            </div>
+            
+            <div class="visit-grid">
+                <div class="card-visit">
+                    <div class="visit-info-group">
+                        <p><strong>📍 <span class="lang-pt">Morada</span><span class="lang-en">Address</span></strong><br>R. dos Jerónimos 14D, Lisboa</p>
+                        <p><strong>🕐 <span class="lang-pt">Horário</span><span class="lang-en">Hours</span></strong><br>
+                            <span class="lang-pt">Seg – Qui: 09:00 – 16:00</span><span class="lang-en">Mon – Thu: 09:00 – 16:00</span><br>
+                            <span class="lang-pt">Sex – Dom: 09:00 – 17:00</span><span class="lang-en">Fri – Sun: 09:00 – 17:00</span>
+                        </p>
+                    </div>
+                    <div class="visit-info-group">
+                        <p><strong>✉️ <span class="lang-pt">Contacto</span><span class="lang-en">Contact</span></strong><br><a href="mailto:onzeonze.lx@gmail.com">onzeonze.lx@gmail.com</a></p>
+                        <p><strong>📸 Social</strong><br><a href="https://www.instagram.com/onze.onze.cafe/" target="_blank">@onze.onze.cafe</a></p>
+                    </div>
+                    <a href="https://www.google.com/maps/place/Onze:Onze+cafe/@38.6991248,-9.2079156,17z/data=!3m1!4b1!4m6!3m5!1s0xd1ecb5b6a695747:0x3fc4d89c086bb2c3!8m2!3d38.6991248!4d-9.2053353!16s%2Fg%2F11vl7jk3qb?entry=ttu&g_ep=EgoyMDI2MDQyNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn" style="background: var(--amber); color: #FFF; width: 100%; text-align: center; display: block; text-decoration: none; padding: 15px; border-radius: 99px; font-weight: 600;">
+                        <span class="lang-pt">Abrir no Google Maps</span><span class="lang-en">Open in Google Maps</span>
+                    </a>
+                </div>
+                <div class="card-image-visit">
+                    <img src="IMG_7325.jpg" alt="Onze:Onze Cafe Belém">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container" style="text-align: center;">
+            <div class="fortune-footer-card">
+                <p style="font-family: var(--font-heading); font-style: italic;">
+                    <span class="lang-pt">Obrigado pela visita. ✦ Volte em breve.</span>
+                    <span class="lang-en">Thank you for visiting. ✦ Come back soon.</span>
+                </p>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px; font-size: 0.8rem; opacity: 0.6;">
+                <p>© 2026 Onze:Onze Cafe · <span class="pulse-1111">11:11</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Função para mudar o idioma
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('lang', lang);
+            
+            // Atualiza botões
+            document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            
+            // Guarda preferência (opcional)
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        // Inicia com PT
+        window.onload = function() {
+            setLanguage('pt');
+        }
+
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        function openTab(evt, tabName) {
+            const tabContent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContent.length; i++) tabContent[i].classList.remove("active");
+            const tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) tabBtns[i].classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
